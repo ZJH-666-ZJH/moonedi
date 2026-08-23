@@ -8,11 +8,20 @@ jobs:
   moonbit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: moonbit-community/setup-moonbit@v0.1
-      - run: moon fmt --check
-      - run: moon check --target wasm-gc --deny-warn
-      - run: moon check --target wasm --deny-warn
-      - run: moon check --target js --deny-warn
-      - run: moon check --target native --deny-warn
-      - run: moon test --target wasm-gc
+      - uses: actions/checkout@v5
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Format and strict checks
+        run: |
+          moon fmt --check
+          moon check --target wasm-gc --deny-warn
+          moon check --target wasm --deny-warn
+          moon check --target js --deny-warn
+          moon check --target native --deny-warn
+      - name: Tests
+        run: |
+          moon test --target wasm-gc
+          moon test --target wasm
+          moon test --target js
