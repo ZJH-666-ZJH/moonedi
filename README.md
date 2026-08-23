@@ -15,7 +15,7 @@ println(report.valid.to_string())
 println(@moonedi.acknowledgement(interchange, report))
 ```
 
-Use `moon test --target wasm-gc` for the acceptance fixtures. The package has no runtime dependencies.
+Use `moon test --target wasm-gc` for the 15 acceptance fixtures. The package has no runtime dependencies.
 
 ## Verification
 
